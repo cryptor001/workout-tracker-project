@@ -1,0 +1,13 @@
+{
+  "name": "workout-tracker-project",
+  "version": "1.0.0",
+  "description": "Консольная утилита для учета тренировок",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0"
+  }
+}
