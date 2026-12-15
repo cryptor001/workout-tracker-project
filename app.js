@@ -31,7 +31,7 @@ function render() {
   const query = searchInput.value.trim().toLowerCase();
   const status = filterStatus.value;
 
-  const visible = workouts.filter(item => {
+  const visible = workouts.filter((item) => {
     const okStatus =
       status === 'all' ||
       (status === 'done' && item.done) ||
@@ -41,7 +41,7 @@ function render() {
   });
 
   document.getElementById('total-count').textContent = workouts.length;
-  document.getElementById('done-count').textContent = workouts.filter(w => w.done).length;
+  document.getElementById('done-count').textContent = workouts.filter((w) => w.done).length;
 
   list.innerHTML = '';
 
@@ -50,29 +50,29 @@ function render() {
     return;
   }
 
-  visible.forEach(item => {
+  visible.forEach((item) => {
     const li = document.createElement('li');
     li.className = 'item' + (item.done ? ' done' : '');
     const weightStr = item.weight > 0 ? item.weight + ' кг' : 'свой вес';
 
-    li.innerHTML = `
-      <div>
-        <div class="title"><strong>${item.exercise}</strong> [${item.category}]</div>
-        <div class="meta">${item.sets}×${item.reps} • ${weightStr} • ${item.date}</div>
-      </div>
-      <div class="actions">
-        <button type="button" class="btn-ok" data-action="toggle" data-id="${item.id}">
-          ${item.done ? 'Вернуть' : 'Готово'}
-        </button>
-        <button type="button" data-action="edit" data-id="${item.id}">Изменить</button>
-        <button type="button" class="btn-del" data-action="delete" data-id="${item.id}">Удалить</button>
-      </div>
-    `;
+    li.innerHTML =
+      '<div>' +
+      '<div class="title"><strong>' + item.exercise + '</strong> [' + item.category + ']</div>' +
+      '<div class="meta">' + item.sets + '×' + item.reps + ' • ' + weightStr + ' • ' + item.date + '</div>' +
+      '</div>' +
+      '<div class="actions">' +
+      '<button type="button" class="btn-ok" data-action="toggle" data-id="' + item.id + '">' +
+      (item.done ? 'Вернуть' : 'Готово') +
+      '</button>' +
+      '<button type="button" data-action="edit" data-id="' + item.id + '">Изменить</button>' +
+      '<button type="button" class="btn-del" data-action="delete" data-id="' + item.id + '">Удалить</button>' +
+      '</div>';
+
     list.appendChild(li);
   });
 }
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', (e) => {
   e.preventDefault();
 
   const record = {
@@ -81,12 +81,12 @@ form.addEventListener('submit', e => {
     sets: Number(document.getElementById('sets').value),
     reps: Number(document.getElementById('reps').value),
     weight: Number(document.getElementById('weight').value) || 0,
-    date: dateInput.value
+    date: dateInput.value,
   };
 
   const editId = Number(editIdInput.value);
   if (editId) {
-    workouts = workouts.map(w => (w.id === editId ? { ...w, ...record } : w));
+    workouts = workouts.map((w) => (w.id === editId ? { ...w, ...record } : w));
     stopEdit();
   } else {
     workouts.unshift({ id: Date.now(), done: false, ...record });
@@ -97,20 +97,20 @@ form.addEventListener('submit', e => {
   saveAndRender();
 });
 
-list.addEventListener('click', e => {
+list.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-action]');
   if (!btn) return;
   const id = Number(btn.dataset.id);
   const action = btn.dataset.action;
 
   if (action === 'toggle') {
-    workouts = workouts.map(w => (w.id === id ? { ...w, done: !w.done } : w));
+    workouts = workouts.map((w) => (w.id === id ? { ...w, done: !w.done } : w));
     saveAndRender();
   } else if (action === 'delete') {
-    workouts = workouts.filter(w => w.id !== id);
+    workouts = workouts.filter((w) => w.id !== id);
     saveAndRender();
   } else if (action === 'edit') {
-    const item = workouts.find(w => w.id === id);
+    const item = workouts.find((w) => w.id === id);
     if (!item) return;
     editIdInput.value = item.id;
     document.getElementById('exercise').value = item.exercise;
@@ -149,11 +149,11 @@ document.getElementById('export-btn').addEventListener('click', () => {
   URL.revokeObjectURL(url);
 });
 
-document.getElementById('import-file').addEventListener('change', e => {
+document.getElementById('import-file').addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = ev => {
+  reader.onload = (ev) => {
     try {
       const data = JSON.parse(ev.target.result);
       if (Array.isArray(data)) {
@@ -162,8 +162,8 @@ document.getElementById('import-file').addEventListener('change', e => {
       }
     } catch {}
   };
-Используйте код с осторожностью.
-reader.readAsText(file);
-e.target.value = '';
+  reader.readAsText(file);
+  e.target.value = '';
 });
+
 render();
