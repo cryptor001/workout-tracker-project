@@ -2,65 +2,136 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 body {
-  background: #f4f6f8;
-  color: #1f2937;
-  padding: 30px 15px;
+  background: #eef2f6;
+  color: #1e293b;
+  padding: 32px 16px;
 }
 
 .container {
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
   background: #ffffff;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
 }
 
-h1 {
+.header {
   text-align: center;
-  margin-bottom: 20px;
-  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  font-size: 26px;
+  color: #0f172a;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 4px;
 }
 
 .workout-form {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1.3fr auto;
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  background: #f8fafc;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
   margin-bottom: 20px;
 }
 
-.workout-form input,
-.workout-form button {
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font-size: 14px;
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
 }
 
-.workout-form button {
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.btn-add {
+  grid-column: 1 / -1;
+  padding: 12px;
   background: #2563eb;
   color: #fff;
   border: none;
-  cursor: pointer;
+  border-radius: 8px;
+  font-size: 15px;
   font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
 }
 
-.workout-form button:hover {
+.btn-add:hover {
   background: #1d4ed8;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f1f5f9;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 14px;
 }
 
 .stats {
   display: flex;
-  justify-content: space-between;
-  background: #f9fafb;
-  padding: 10px 14px;
+  gap: 16px;
+}
+
+.storage-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-secondary {
+  padding: 7px 12px;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
   border-radius: 6px;
-  margin-bottom: 15px;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
 }
 
 .workout-list {
@@ -74,31 +145,43 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 15px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
   background: #fff;
 }
 
 .workout-item.done {
-  background: #ecfdf5;
-  border-color: #a7f3d0;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #64748b;
+}
+
+.workout-item.done .item-title {
   text-decoration: line-through;
-  color: #6b7280;
+}
+
+.item-meta {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 3px;
 }
 
 .actions {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .btn-done,
 .btn-del {
-  padding: 6px 10px;
+  padding: 7px 12px;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 13px;
+  font-weight: 500;
 }
 
 .btn-done {
@@ -111,8 +194,15 @@ h1 {
   color: #fff;
 }
 
-@media (max-width: 650px) {
+.empty-state {
+  text-align: center;
+  color: #94a3b8;
+  padding: 28px 12px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
   .workout-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 }

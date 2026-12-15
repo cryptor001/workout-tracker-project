@@ -3,25 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Учёт тренировок</title>
+  <title>Дневник тренировок</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <h1>Дневник тренировок</h1>
+    <header class="header">
+      <h1>Дневник тренировок</h1>
+      <p class="subtitle">Учёт подходов, весов и прогресса</p>
+    </header>
 
     <form id="workout-form" class="workout-form">
-      <input type="text" id="exercise" placeholder="Упражнение (напр. Приседания)" required>
-      <input type="number" id="sets" placeholder="Подходы" min="1" required>
-      <input type="number" id="reps" placeholder="Повторения" min="1" required>
-      <input type="number" id="weight" placeholder="Вес (кг)" min="0" step="0.5" value="0">
-      <input type="date" id="date" required>
-      <button type="submit">Добавить</button>
+      <div class="field field-wide">
+        <label for="exercise">Упражнение</label>
+        <input type="text" id="exercise" placeholder="Например: Жим лёжа" required>
+      </div>
+
+      <div class="field">
+        <label for="sets">Подходы</label>
+        <input type="number" id="sets" placeholder="4" min="1" required>
+      </div>
+
+      <div class="field">
+        <label for="reps">Повторения</label>
+        <input type="number" id="reps" placeholder="10" min="1" required>
+      </div>
+
+      <div class="field">
+        <label for="weight">Вес (кг)</label>
+        <input type="number" id="weight" placeholder="0" min="0" step="0.5" value="0">
+      </div>
+
+      <div class="field">
+        <label for="date">Дата</label>
+        <input type="date" id="date" required>
+      </div>
+
+      <button type="submit" class="btn-add">Добавить тренировку</button>
     </form>
 
-    <div class="stats">
-      <span>Всего записей: <strong id="total-count">0</strong></span>
-      <span>Выполнено: <strong id="done-count">0</strong></span>
+    <div class="toolbar">
+      <div class="stats">
+        <span>Всего: <strong id="total-count">0</strong></span>
+        <span>Выполнено: <strong id="done-count">0</strong></span>
+      </div>
+
+      <div class="storage-actions">
+        <button type="button" id="export-btn" class="btn-secondary">Скачать базу (.json)</button>
+        <label for="import-file" class="btn-secondary">Загрузить базу</label>
+        <input type="file" id="import-file" accept=".json" hidden>
+      </div>
     </div>
 
     <ul id="workout-list" class="workout-list"></ul>

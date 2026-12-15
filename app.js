@@ -1,21 +1,38 @@
+const STORAGE_KEY = 'workout_tracker_data_v1';
+
 const form = document.getElementById('workout-form');
 const list = document.getElementById('workout-list');
 const dateInput = document.getElementById('date');
 const totalCountEl = document.getElementById('total-count');
 const doneCountEl = document.getElementById('done-count');
+const exportBtn = document.getElementById('export-btn');
+const importFile = document.getElementById('import-file');
 
 dateInput.valueAsDate = new Date();
 
-let workouts = JSON.parse(localStorage.getItem('workouts')) || [];
+let workouts = loadFromStorage();
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
 
 function saveAndRender() {
-  localStorage.setItem('workouts', JSON.stringify(workouts));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(workouts));
   render();
 }
 
 function render() {
   list.innerHTML = '';
   let doneCount = 0;
+
+  if (workouts.length === 0) {
+    list.innerHTML = '<li class="empty-state">Записей пока нет. Добавь первую тренировку выше!</li>';
+  }
 
   workouts.forEach((item, index) => {
     if (item.done) doneCount += 1;
@@ -25,9 +42,11 @@ function render() {
 
     li.innerHTML = `
       <div>
-        <strong>${item.exercise}</strong> — ${item.sets}×${item.reps}
-        (${item.weight > 0 ? item.weight + ' кг' : 'свой вес'})
-        <br><small>Дата: ${item.date}</small>
+        <div class="item-title">
+          <strong>${item.exercise}</strong> — ${item.sets} подх. × ${item.reps} повт.
+          (${item.weight > 0 ? item.weight + ' кг' : 'свой вес'})
+        </div>
+        <div class="item-meta">Дата: ${item.date}</div>
       </div>
       <div class="actions">
         <button class="btn-done" onclick="toggleDone(${index})">
@@ -48,6 +67,7 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
 
   const newWorkout = {
+    id: Date.now(),
     exercise: document.getElementById('exercise').value.trim(),
     sets: Number(document.getElementById('sets').value),
     reps: Number(document.getElementById('reps').value),
@@ -60,6 +80,38 @@ form.addEventListener('submit', (e) => {
   form.reset();
   dateInput.valueAsDate = new Date();
   saveAndRender();
+});
+
+exportBtn.addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(workouts, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `workouts-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+importFile.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    try {
+      const imported = JSON.parse(event.target.result);
+      if (Array.isArray(imported)) {
+        workouts = imported;
+        saveAndRender();
+      } else {
+        alert('Неверный формат файла базы.');
+      }
+    } catch {
+      alert('Не удалось прочитать JSON-файл.');
+    }
+  };
+  reader.readAsText(file);
+  importFile.value = '';
 });
 
 window.toggleDone = (index) => {
